@@ -1,3 +1,7 @@
+## 2026-11-29 · 무료체험 중 구독·상세 안내 접기
+
+[멤버십 시안](design/prototypes/bloombreak-monthly-subscription.html) v1.10.0. 무료체험 중에도 로그인 후 선택한 월 구독을 시작할 수 있고, 긴 결제·환불 안내는 기본으로 접습니다. 선택 가격·체험 잔여일·즉시 결제 시작·월 자동 갱신 안내는 항상 표시합니다. 복원 안내와 D019/D020을 보존했습니다. 앱 PR [#1439](https://github.com/SimpleorNothing/BloomBreak/pull/1439), 머지 `746d5074b0fe2d896a5916fac6407e691a719074`; 현재 head Codemagic #93 및 집중 검사40/40 통과. 실제278에는 이 수정이 없으며 신규 APK/AAB/IPA·실기기 결제는 미확인입니다.
+
 ## 2026-11-24 · 오로라 움직임·호수 반사·화분 중앙
 
 [동작 시안](design/prototypes/bloombreak-aurora-motion.html) v1.0.0 · [테이블 배치](design/prototypes/bloombreak-scene-table-defaults.html) v1.1.0. 영상 재생에 의존하지 않는 원본 기반 Canvas 움직임, 가로 잔물결 반사, 상판 중앙의 화분 받침을 적용합니다. 앱 PR [#1327](https://github.com/SimpleorNothing/BloomBreak/pull/1327), main `6ec5d9f2`. 현재 head Codemagic 필수 검사·관련 로컬14/14 통과. 웹/Android 개발 소스 동기화이며 새 발행 APK/IPA·실기기 반영은 미확인입니다.
