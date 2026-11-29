@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>새 공간 만들기 흐름 시안 v1.1.2</title>
+<title>새 공간 만들기 흐름 시안 v1.4.0</title>
 <style>
 :root{
   --page:#e4e8df;--sheet:#fdf9ee;--card:#e8ede6;--card2:#f1f3ec;--line:#c9d3c8;--ink:#23352a;--sub:#5d6b62;
@@ -188,13 +188,42 @@ details.info summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:
 .done{text-align:center;padding-top:30px}
 .done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:var(--green);color:var(--on-green);display:grid;place-items:center;font-size:32px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* v1.4.0: match the height-aware creation overview and its separate footer. */
+.phone{container-type:size}
+.sheet .body{min-height:0;overscroll-behavior:contain}
+.sheet .shead,.sheet .steps,.sheet>.foot{flex-shrink:0}
+.sheet .body h3{font-size:17px;margin:8px 0 4px}
+.sheet .body .lead{font-size:13px;line-height:1.5}
+.sheet[data-screen="compose"] .frame{width:min(100%,258px,clamp(72px,calc((100cqh - 430px)*.75),258px));height:auto;aspect-ratio:3/4}
+.sheet[data-screen="polish"] .thumb{width:clamp(48px,calc((100cqh - 520px)*.5),120px)!important;height:auto!important;aspect-ratio:3/4;margin:8px auto}
+.sheet[data-screen="polish"] .opts{gap:8px;margin-top:8px}
+.sheet[data-screen="polish"] .opt{padding:10px;gap:8px}
+.sheet[data-screen="polish"] .opt b{font-size:15px}
+.sheet[data-screen="polish"] .opt small{font-size:13px}
+.sheet .foot{padding:10px 22px max(12px,env(safe-area-inset-bottom))}
+@container(max-height:700px){
+ .sheet .body{padding:8px 16px}
+ .sheet .body h3{font-size:16px;margin-top:4px}
+ .sheet .body .lead{font-size:12px}
+ .sheet[data-screen="polish"] .opt{padding:8px;gap:6px}
+ .sheet[data-screen="polish"] .opt b{font-size:14px}
+ .sheet[data-screen="polish"] .opt small{font-size:12px}
+ .sheet .foot .btn{font-size:14px}
+}
+
+
+.sheet.full{top:auto;max-height:100%;height:auto}
+.opt .optHeading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
+.opt .optHeading .meta{margin:0 0 0 auto;font-size:11px;text-align:right}
+.stepsList li.on::before{border-top-color:var(--green);border-right-color:var(--line);border-bottom-color:var(--line)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <div>
-    <h1>새 공간 만들기 · 전체 흐름 시안 v1.1.2</h1>
+    <h1>새 공간 만들기 · 전체 흐름 시안 v1.4.0</h1>
     <p>공간 › 내가 만든 공간 › 새 공간 만들기 → 사진 · 구도 · 다듬기(AI·눈비, 선택) · 이름 → 저장 → 화분 놓기. 화면을 직접 눌러 보거나 아래 흐름에서 골라 보세요.</p>
   </div>
   <div class="theme" role="group" aria-label="화면 테마">
@@ -205,10 +234,10 @@ details.info summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:
 </header>
 
 <details class="history" id="design-history" open>
-  <summary>수정 이력 · v1.1.2 · 2026-11-27</summary>
+  <summary>수정 이력 · v1.4.0 · 2026-11-29</summary>
   <table>
     <thead><tr><th>버전 / 날짜</th><th>메뉴·항목</th><th>변경 전 → 변경 후</th><th>APK 반영</th></tr></thead>
-    <tbody><tr><td>v1.1.2 / 2026-11-27</td><td>공간 만들기 창 가로 위치 복구</td><td>공통 sheet의 translate(-50%,0)가 inset·자동 여백 중앙 배치와 중복 적용되어 창 왼쪽이 잘리던 문제 수정. 공간 만들기 전용 열린 창에 transform:none 적용. 사진·구도·다듬기·이름과 고정 헤더·하단 버튼·본문 스크롤 유지. D005 / #890 원 주석 보존.</td><td>웹·Android 개발 소스 반영 / 신규 APK·IPA·실기기·브라우저 배치 미확인</td></tr><tr><td>v1.1.2 / 2026-11-24</td><td>새 공간 만들기 · 앱 소스 반영</td><td>승인된 v1.1.0 흐름을 웹·Android 공통 소스에 연결. 사진·구도·다듬기·이름, 두 선택 카드, 한 번의 전송 동의, 단계/경과 시간, 원본·AI 결과 선택, 저장 완료·화분 놓기, 닫기 확인. 기존 이용권·중복 요청 복구·실패 반환 유지. 창밖 미리보기는 공통 비 2겹·눈 5깊이 셰이더를 재사용하며 WebGL 불가 시 비 미리보기로 대체. API 실제 보관 조건에 맞춰 동의 상세 고지 유지.</td><td>웹·Android 개발 소스 반영 / APK·IPA 발행·실기기·브라우저 배치 미확인</td></tr>
+    <tbody><tr><td>v1.4.0 / 2026-11-29</td><td>승인 AI 다듬기 시안 구현</td><td>선택·작업 중·결과 확인 구성. 결과에서 다시 다듬기·추가1회 안내·매번 전송 동의. 동의 취소 시 이전 결과 유지, 잔여0 재실행 차단. 기존 원본/다듬은 사진 선택과 저장 유지.</td><td>로컬 관련40/40·웹/Android 동기화. 원격 필수 CI·머지·새 APK/실기기 미확인.</td></tr><tr><td>v1.4.0 / 2026-11-29</td><td>작업 표시·닫기·결과 화면 간소화</td><td>AI 잔여 횟수/무료를 카드 오른쪽 위로 이동, 메뉴 높이는 내용에 맞춤. 대비가 있는 회전 원과 저동작 모드의 은은한 점멸. 작업 취소와 확인창 동작을 닫기로 바꾸지 않음. 결과 선택 시 미리보기 동기화, 서버 신고/삭제는 접힌 결과 관리에 유지.</td><td>개발 소스/미러·집중 검사 반영. 신규 APK/실기기·브라우저 배치 미확인.</td></tr><tr><td>v1.4.0 / 2026-11-29</td><td>공간 만들기 단계별 한 화면 배치</td><td>사진·구도·다듬기·이름의 미리보기와 카드·여백을 높이에 맞춰 압축. 하단 버튼과 본문 분리, 창 아래 빈 공간 제거. 글자 확대·키보드·긴 안내는 내부 스크롤 유지. D005/D006/D014 원 주석 보존.</td><td>웹·Android 소스 동기화 / 브라우저·WebView·신규 APK·실기기 미확인</td></tr><tr><td>v1.1.2 / 2026-11-27</td><td>공간 만들기 창 가로 위치 복구</td><td>공통 sheet의 translate(-50%,0)가 inset·자동 여백 중앙 배치와 중복 적용되어 창 왼쪽이 잘리던 문제 수정. 공간 만들기 전용 열린 창에 transform:none 적용. 사진·구도·다듬기·이름과 고정 헤더·하단 버튼·본문 스크롤 유지. D005 / #890 원 주석 보존.</td><td>웹·Android 개발 소스 반영 / 신규 APK·IPA·실기기·브라우저 배치 미확인</td></tr><tr><td>v1.1.2 / 2026-11-24</td><td>새 공간 만들기 · 앱 소스 반영</td><td>승인된 v1.1.0 흐름을 웹·Android 공통 소스에 연결. 사진·구도·다듬기·이름, 두 선택 카드, 한 번의 전송 동의, 단계/경과 시간, 원본·AI 결과 선택, 저장 완료·화분 놓기, 닫기 확인. 기존 이용권·중복 요청 복구·실패 반환 유지. 창밖 미리보기는 공통 비 2겹·눈 5깊이 셰이더를 재사용하며 WebGL 불가 시 비 미리보기로 대체. API 실제 보관 조건에 맞춰 동의 상세 고지 유지.</td><td>웹·Android 개발 소스 반영 / APK·IPA 발행·실기기·브라우저 배치 미확인</td></tr>
       <tr><td>v1.1.0 / 2026-11-24</td><td>새 공간 만들기 · AI 공간 다듬기 · 날씨 효과</td><td>단계 ‘사진·구도·이름·날씨’ → ‘사진·구도·다듬기·이름’. 이름 단계 안의 AI 다듬기 큰 상자(설명·이용권·멤버십 버튼·동의 체크·보관 표)와 날씨 단계(버튼 3개)를 3단계 ‘다듬기(선택)’ 한 화면의 같은 모양 카드 두 장(AI 공간 다듬기 / 창밖 눈·비 효과, 각각 스위치)으로 합침. 버튼은 둘 다 끄면 ‘그대로 계속’, 켜면 ‘다듬기 시작’. 동의는 켠 기능 목록과 보관 3칸 요약을 담은 시트에서 ‘동의하고 보내기’ 한 번. 처리 중 → 결과 비교(원본/다듬은 사진/눈·비 미리보기, 다듬은 사진·원본 중 선택) → 이름 붙이고 저장. 이용권 0장이면 AI 스위치 비활성 + ‘이용권 받기’. 실패 시 흐름 유지(AI 이용권 반환·원본 계속, 날씨 효과만 제외). 사진 단계의 ‘AI로 공간 다듬기 · 준비 중’ 줄 삭제.</td><td>미반영 (시안만)</td></tr>
       <tr><td>v1.0.0 / 2026-11-24</td><td>공간 › 내가 만든 공간 › 새 공간 만들기 (D005·D014·D006)</td><td>단계별 시안(사진 선택 v1.0.0, 사진 분석 안내 v1.0.0, 날씨 효과 분석 v1.0.0)을 한 흐름으로 정리. 날씨 단계의 버튼 3개(사진만 저장 / 이전 / 날씨 효과 분석하기) → ‘창밖 눈·비 효과’ 스위치 1개와 [이전][저장하기]. 미리보기에 꽃멍 시계 글자(‘이번 쉼 …’)가 찍히던 문제 → 원본 사진만 표시. 만드는 동안 하단 탭 숨김. 진입 카드 이름 ‘새 공간 만들기’와 만들기 화면 제목(‘내 공간 만들기’)을 ‘새 공간 만들기’로 통일. 내가 만든 공간 카드 썸네일에도 시계 글자가 찍히는 문제 지적. 완료 단계 표시를 눌러 그 단계로 돌아가기. 중간 닫기 확인. 저장 후 ‘이 공간에 화분 놓기’ 바로가기.</td><td>미반영 (시안만)</td></tr>
     </tbody>
@@ -240,7 +269,7 @@ function head(step){
   <div class="steps" role="list" aria-label="단계 ${step} / 4">${STEPS.map((n,i)=>{const k=i+1,cls=k<step?'done':k===step?'cur':'';
    return `<button role="listitem" class="${cls}" ${k<step?`onclick="go('${STEPKEY[i]}')" aria-label="${n} 단계로 돌아가기 (완료)"`:'disabled'} ${k===step?'aria-current="step"':''}><i></i>${n}</button>`}).join('')}</div>`;
 }
-function frame(full){return `<div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="ttl">${full}</div>`;}
+function frame(full){return `<div class="sheet full" data-screen="${S.screen}" role="dialog" aria-modal="true" aria-labelledby="ttl">${full}</div>`;}
 function img(style=''){return `<img src="${IMG}" alt="" style="${style}">`;}
 function card(name,color,useImg,mine,isNew,ai){return `<div class="c${isNew?' new':''}"><span class="pic" style="${color?'background:'+color:''}">${useImg?img('width:100%;height:100%;object-fit:cover;'+(ai?AIFILTER:'')):''}${mine?'<button class="more" aria-label="'+esc(name)+' 더보기">⋮</button>':''}</span><em>${esc(name)}</em></div>`;}
 function composeStyle(scale){return `width:${330*S.zoom*scale}px;position:absolute;left:50%;top:50%;transform:translate(calc(-50% + ${S.x*scale}px),calc(-50% + ${S.y*scale}px))`;}
@@ -252,7 +281,7 @@ function optCard(key,title,desc,meta,disabled){
   const on=S[key];
   return `<div class="opt${on?' on':''}${disabled?' off':''}">
    <div class="ic" aria-hidden="true">${ICON[key]}</div>
-   <div class="t"><b id="l-${key}">${title}</b><small>${desc}</small>${meta?`<span class="meta">${meta}</span>`:''}</div>
+   <div class="t"><div class="optHeading"><b id="l-${key}">${title}</b>${meta?`<span class="meta">${meta}</span>`:''}</div><small>${desc}</small></div>
    <button class="switch" role="switch" aria-checked="${on}" aria-labelledby="l-${key}" ${disabled?'disabled':''} onclick="S.${key}=!S.${key};render()"></button></div>`;
 }
 
@@ -332,7 +361,7 @@ const SCREENS={
    ${S.ai&&S.aiOk!==false?'<p class="hint" style="text-align:center;margin-top:4px">시안의 ‘다듬은 사진’은 색만 바꾼 예시예요.</p>':''}
    ${S.aiOk===false?'<div class="notice warn">AI 다듬기를 마치지 못했어요. 이용권은 돌려드렸어요. 원본으로 계속해요.</div>':''}
    ${S.fxOk===false?'<div class="notice warn">창문을 찾지 못해 눈·비 효과는 빼고 계속해요.</div>':''}
- </div><div class="foot one"><button class="btn pri" onclick="go('name')">이걸로 계속</button></div>`);},
+ <p class="hint" style="text-align:center">다시 다듬으면 AI 1회를 더 사용해요.</p></div><div class="foot"><button class="btn sec" onclick="S.ai=true;go('consent')" ${S.tickets<1?'disabled':''}>다시 다듬기</button><button class="btn pri" onclick="go('name')">이걸로 계속</button></div>`);},
 
  name:()=>frame(`${head(4)}<div class="body">
    <h3>공간에 이름을 붙여요</h3>
@@ -409,4 +438,5 @@ render();
 </script>
 </body>
 </html>
+
 
