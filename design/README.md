@@ -1,3 +1,11 @@
+## 2026-12-04 · Google·Apple 직접 인증과 검증된 이메일 표시 후보
+
+계정 관리·도움말/1:1 문의 로그인 선택은 Google·Apple 두 개만 노출하고 심사 계정은 더보기 맨 아래의 명시적 전용 진입만 유지한다. Google GIS 추가 버튼 대신 표준 OIDC id_token/state/nonce 이동과 서버 검증을 사용한다. 사용자가 Google 반환 주소를 등록한 뒤 실제 인증 요청과 클라우드 브라우저에서 redirect_uri_mismatch 해소 및 Google 계정 선택창 진입을 확인했다. 실계정 인증 완료·iPhone 실기기 검증을 의미하지 않는다.
+
+Apple의 중간 제공자 패널을 숨기고 인증으로 바로 이동한다. email scope/form_post를 추가해 기존 반환 주소에서 응답을 fragment로 전달하고 클라이언트의 일회 state/서버 nonce·서명을 검증한다. 로그인 이메일은 검증된 제공자/서버 정보만 읽고 AES-GCM으로 계정별 암호화 보관하며 권한·계정 키에는 사용하지 않는다. Apple 중계 이메일도 표시하며 이전 로그인에서 이메일이 없으면 임의로 복원하지 않는다. 불투명 iq_ 접두사를 email 제공자로 오인하던 표시를 서버 status 조회로 교정한다. iOS callback/Keychain 복원에도 이메일을 전달한다.
+
+Google 반환 주소 등록과 운영 D1의 0002_verified_account_profiles.sql 적용·테이블 구조 확인을 완료했다. 웹/Android inquiry-account 미러, 시안 inquiry-login v1.17.0 및 D021/D022 원 주석 보존. 새 APK/AAB/IPA·재심사는 실행하지 않으며 현재 iOS 설치본의 네이티브 이메일 전달은 새 빌드 전 반영되지 않는다. 현재 head CI·머지·배포·실기기는 별도 확인한다.
+
 ## 2026-12-04 · 호스팅 로그인 로딩·연결 실패 복구
 
 `app-inquiries.html`의 외부 클라이언트 로드 전 빈 본문을 준비 안내로 변경한다. 스크립트 실패·20초 지연 시 명시적인 재연결 버튼을 표시하고, 실제 문의 로그인 창이 열린 뒤 안내를 숨긴다. 인증 API와 Google SDK의 20초 시간 제한을 추가하며 서버 검증·state/nonce·콜백·로그인 후 복귀를 보존한다. 한영 안내와 시안 inquiry-login v1.16.0, BB-SCREEN:help D021/D022 원 주석을 유지한다.
