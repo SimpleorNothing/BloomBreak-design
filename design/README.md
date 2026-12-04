@@ -1,3 +1,57 @@
+## 2026-12-04 · 호스팅 로그인 로딩·연결 실패 복구
+
+`app-inquiries.html`의 외부 클라이언트 로드 전 빈 본문을 준비 안내로 변경한다. 스크립트 실패·20초 지연 시 명시적인 재연결 버튼을 표시하고, 실제 문의 로그인 창이 열린 뒤 안내를 숨긴다. 인증 API와 Google SDK의 20초 시간 제한을 추가하며 서버 검증·state/nonce·콜백·로그인 후 복귀를 보존한다. 한영 안내와 시안 inquiry-login v1.16.0, BB-SCREEN:help D021/D022 원 주석을 유지한다.
+
+운영 페이지의 Apple 공식 입력창·Google 계정 선택창은 클라우드 Chromium에서 열리는 것을 확인했다. 이는 iPhone ASWebAuthenticationSession·실계정 인증 성공 증거가 아니다. iPhone 흰 화면의 정확한 원인은 아직 미확정이다. 새 APK/AAB/IPA·재심사 제출은 실행하지 않는다. 현재 head 필수 CI·머지·자동 Worker 배포와 실제 iPhone 재확인은 별도로 확인한다.
+
+## 2026-12-03 · AI 공간 다듬기 삭제
+
+새 공간 만들기에서 AI 카드·횟수·무료체험·결과 선택·재시도를 제거한다. 무료 창밖 눈·비 효과와 사진·구도·이름·저장·화분 놓기, 기존 저장 공간은 유지한다. 구독 가격은 유지하며 3천원=추가 소품 전체, 5천원=소품 전체+추가 공간1개, 1만원=소품·추가 공간 전체로 표시한다. AI 혜택·환불 공제·소비 정보 동의를 제거한다. 새 AI 요청/이용권 구매는 서버에서410, 모든 구독의 AI allowance/remaining은0이다.
+
+서버 배포 전에 `workers/space-studio/migrations/0010_retire_space_refinement.sql`을 적용해야 새 구독 기간의 DB 자동 지급도0이 된다. 과거 잔액·결과·구매/환불 이력은 삭제하지 않는다. 운영 DB/Worker 배포와 새 APK/AAB/IPA·설치본·실기기 반영은 아직 미완료이며 빌드 번호는 변경하지 않았다. BB-SCREEN:space D005/D006·makeSpace D014·support D019/D020 및 #890 원 주석 보존. 시안 space-create-flow v1.5.0, monthly-subscription v1.14.0. 아래 과거 AI 안내는 이 항목으로 대체된다.
+
+검증: 앱·구독/복원 Node88/88, 서버 전체 SQLite/모의 스토어71/71, 실제 Chromium 컴포넌트8/8(360/384px×한국어/영어×Bright/Dark, 사진 구도→저장·구독 화면, pageerror0·외부요청0) 통과. 실제 스토어 거래·설치본 검증과 구분한다.
+
+## 2026-12-03 · 무료체험 AI 제외 · iOS 구독 3종 비로그인 이용
+
+7일 무료체험은 모든 소품·배경만 제공하며 AI 공간 다듬기는 포함하지 않는다. 앱 안내·약관·공간 만들기/다듬기에서 AI 무료체험 문구와 로그인 진입을 제거한다. 기기 체험 권한도 aiAllowance/aiRemaining=0으로 고정한다.
+
+과거 /v1/membership/trial 요청은 TRIAL_AI_UNAVAILABLE로 거절한다. 기존 trial bearer와 대기 작업은 AI 공급자를 호출하지 않는다. 0009_retire_trial_ai.sql은 과거 체험 이용권만 철회하고 남은 작업을 실패 처리하며 이후 예약도 차단한다. 유료·기존 구매 이용권과 성공 결과·삭제 경로는 보존한다.
+
+iOS 3,000/5,000/10,000원 구독은 꽃멍 계정 없이 StoreKit 구매·복원·소품/배경·월 AI 3/5/10회 이용·관리·해지·환불 요청을 제공한다. Apple의 스토어 인증은 필요하다. 복원은 이미 사용한 횟수를 제외한 잔여분만 복구한다. Android 로그인 구매는 이 iOS 심사 변경의 대상이 아니다.
+
+검증: 집중 Node 165/165 통과(실제 SQLite·모의 Apple API·제품 DOM). 운영 서버·마이그레이션·서명 iOS 빌드·실거래·App Store 재제출은 아직 미완료다. Chromium 런처는 있지만 실제 바이너리가 없어 최종 화면 캡처는 아직 만들지 않았다. 최종 설치본에서 3종 선택 상태를 각각 캡처해 구독 심사용 이미지를 교체한다. 공개 시안 동기화는 머지 후 별도 확인한다. BB-SCREEN:support D019/D020 및 기존 account 관련 주석 보존.
+
+## 2026-12-03 · iOS 재심사: 계정 없는 구독과 AI 이용권 복원 후보
+
+꽃멍 계정 로그인 없이 iOS 구독·구매 복원·유료 AI 이용권을 연결한다. 서버의 기존 결제 기간별 장부를 사용하여 3/5/10회 제공·사용분 차감·실패 반환·이월 없음과 배경 선택 잠금을 보존한다. App Store 거래 번호와 비공개 UUID를 Apple API에서 대조하고 구독 하나에만 유효한 제한 세션을 발급한다. 문의 로그인·계정 삭제·기존 건별 잔액으로 권한을 확대하지 않는다. 공식 Apple 원화도 포함한다. BB-SCREEN:support D019/D020 및 account D021/D022 원 주석 보존.
+
+시안 `design/prototypes/bloombreak-ios-guest-membership.html` v1.0.0은 iOS 전용이다. Android의 로그인 구매 흐름과 기존 데이터·앱 식별자는 유지한다. 로컬 Node131건(모의 StoreKit/Apple API·SQLite, 추가 구독 간 격리 포함)이 통과했다. 실제 Chromium은 실행 파일 부재·공식 다운로드403으로 미완료다. 새 Swift 컴파일·필수 CI·Worker/migration 배포·서명 IPA·App Store 샌드박스 실거래/재설치·iPad·재심사 제출은 아직 완료로 기록하지 않는다. 상세: docs/IOS_GUEST_MEMBERSHIP_REVIEW.md.
+
+## 2026-12-02 · Android 구독 고지 점검과 체험·해지 안내 보완
+
+Google Play 구독 정책(https://support.google.com/googleplay/android-developer/answer/9900533?hl=en)을 대조했다. 기본 배경·소품 무료, 7일 체험·AI 총10회·직접 구독하지 않으면 자동 결제 없음 안내를 요금제 아래 펼침 없이 표시한다. 결제 버튼 아래 매월 자동 갱신·청구와 구매 스토어의 구독 관리·해지를 명시한다. 관리 버튼 옆에 다음 갱신 중단·결제 기간 만료일까지 이용·앱 삭제로 해지되지 않음을 표시한다. 한국어·영어, 웹/Android 자산·캐시 동기화. 약관·개인정보 버튼과 로그인 없는 관리 경로(bb-billing://support/manage/0 → bb_membership_monthly / com.simpleornothing.bloombreak)는 보존한다. 시안 monthly-subscription v1.12.0, D019/D020 원 주석 보존.
+
+Play Console 기본 등록정보 한국어·영어 전체 설명의 기본 무료/7일 체험/자동 유료 전환 없음/해지 방법을 수정·저장하고 두 변경만 검토 제출했다. 게시 개요에서 ‘검토 중인 변경사항’ 및 빠른 검사 중을 확인했다. Google 승인·스토어 공개 완료로 표시하지 않는다. Apple식 모든 언어 EULA 링크 의무와 Google의 구독 투명성 의무를 동일한 요구로 취급하지 않는다.
+
+검증: support-screen(신규 한영·Android/iPhone/웹 DOM 6건 포함), membership-current-plan, android-membership-restore, account-journey, ios-support-billing 총69/69 통과. JS 구문·변경 파일 미러 확인. 로컬 Chromium 실행기는 있으나 실제 바이너리 /usr/lib/chromium/chromium이 없어 브라우저 배치 검수를 시작하지 못했다. 신규 배포용 APK/AAB/IPA·실거래·실기기 검증 없음, 기존 설치본280은 변경되지 않는다. 필수 CI·머지·웹 배포는 PR 실제 결과로 별도 확인한다.
+
+가격 점검 한계: Android 네이티브 결제 확인은 Google Play ProductDetails.formattedPrice와 P1M 자동 갱신 요금제를 확인하나, 현재 웹 요금제 카드는 KRW 상수이고 SupportBillingClient는 KRW 일치 상품만 허용한다. 따라서 해외 현지 통화 표시·결제까지 완료라고 판정하지 않는다. Play Console 국가별 실제 상품 가격과 설치본 결제는 별도 대조가 필요하다. 이번 변경은 가격·환불·무료체험 정책을 새로 설정하지 않는다.
+
+## 2026-12-02 · 멤버십 결제 영역 가로 넘침 및 QA 이력 복구
+
+멤버십 sheet의 inline padding22px가 기존 CSS24px를 이겨 하단 checkout의 -24px 확장이 실제 client405/scroll407px을 만들었다. 멤버십 sheet에 한정해 기존 승인24px/359px이하20px 여백의 우선순위를 맞추고 checkout/문구/결제·로그인 동작은 유지한다. 웹/Android menu-close.css와 해당 index 캐시를 동기화한다. 별도 Chromium QA에서 320/360/384/832px×Bright/Dark의 clientWidth=scrollWidth273/313/337/405px, checkout 폭 동일, 선택1개/월10k 정확한 금액 및56px 이상 checkout 타깃을 확인했다(320px74px). 기존1px/44px 기준은 그대로다. 이는 소스 fixture의 브라우저 결과이며 필수 원격CI나 운영 배포를 대신하지 않는다. 기존 승인 여백에 맞춘 구현 교정으로 시안의 구성·주석을 바꾸지 않는다.
+
+D019/D020 및 #1498 한영 고지·기존 설치본 미반영 구분을 유지한다. 최종 머지 후 공개 시안 동기화는 별도 확인한다. 발행용 앱 빌드 없음.
+
+## 2026-12-02 · 액자 사진 타일·색상 썸네일 CSS 누락 수정
+
+원격 46836149855의 320×832 실측에서 본문288px 대비 scrollWidth522px, scrollHeight5149px 및 800/900px IMG 원본 표시를 확인했다. 현재 photo-frame.js의 bbFramePhotoTile·bbFrameMineThumb·bbFrameStyleThumb와 bbFrameOptions/본문 안 탭에 대응하는 CSS를 추가한다. 사진은 원본 비율로 타일 안에 축소하며 색상 견본은38×48px(짧은 화면24×28/18×20px), 조작은44px 이상을 유지한다. 본문 스크롤·원래 위치 조정 진입·큰 미리보기·전체 사진/기존 scenery·원본 ZIP/구매 기록을 보존한다. 웹/Android CSS·index 캐시를 동기화한다.
+
+브라우저 fixture의 옛 별도 갤러리 동작을 현재 제품의 목록 내 타일 선택으로 대체하되, 이미지 디코딩·촬영 전후 기하·결제 접근 금지·정확한 선택/사진 바이트·적용 전 미저장·기존 사진·취소/재열기를 검사한다. 실제 존재하는 위치 진입은 보존하고 숨긴 힌트는 가시성으로 확인한다. 가로 넘침/44px 타깃/viewport·저장/복원·pageerror·엄격 네트워크 및 매트 기준은 완화하지 않는다. 선택이 조기 저장·닫힘·잘못된 선택일 때 실패하는 대조를 추가했다. 관련 로컬 Node61/61 통과. 실제 Chromium/원격 전체 결과는 새 head에서 별도 확인해야 한다.
+
+시안 decor-compact v1.0.1, D007/D008/#891과 D019/D020 원 주석 보존. 현재 기존 Play/iPhone280 설치본 미반영이며 새 APK/AAB/IPA 발행 빌드·서명·업로드·스토어 제출 없음. #1498의 한영 구독 고지·웹/Android 자산 구분과 독립 보안 핀·필수 CI를 유지한다. 전체 gate·머지·웹 배포·공개 디자인 동기화는 아직 미완료다.
+
 ## 2026-12-01 · 문의 서버와 앱 변경 분리
 
 PR #1488은 호스팅 문의의 이미지 첨부·운영자 접수 메일·인증한 주소의 접수 확인/답변 메일 및 서버 읽음 API를 반영한다. 앱 실행·복귀 시 새 답변 배너·문의 진입과 해당 로더/계정 회귀 변경은 `codex/inquiry-app-replies-20261201`에 보존하고 별도 검증·머지한다. 설치된 앱의 새 답변 알림 적용 완료를 뜻하지 않는다. 기존 CI 워크플로를 유지하고 원래 사이트 검사 진입점에서 새 서버 회귀를 함께 실행한다. 전체 앱 CI 실패를 통과로 바꾸지 않으며 새 APK/AAB/IPA는 만들지 않는다.
@@ -814,4 +868,6 @@ Node 계정/멤버십 회귀 36/36 통과(네이티브 선택창 소스 계약 �
 ## 2026-12-01 · 동해안 조명 천장 연결 마감
 
 전선 상단에 작은 천장 고정캡을 더해 천장과 연결한다. 최신 main의 10시→4시 잔물결·날씨 경계 수정·공유/메뉴 변경은 보존한다. 웹/Android 공통 소스·로더·APK 계약 동기화. D005/#890·D028/#878 보존, 시안 v1.26.0. 신규 배포용 APK/AAB/IPA·발행 번호 변경·실기기 반영 없음. 현재 head의 검증·머지 결과는 PR #1467에 기록한다.
+
+
 
