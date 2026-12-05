@@ -1,3 +1,7 @@
+## 2026-12-06 · 더보기 메뉴와 장소 이야기
+
+[더보기·장소 이야기 시안](prototypes/bloombreak-more-language.html) v1.8.0. 더보기의 다섯 그룹을 카드 여백으로 나누고, 장소 이야기에 한강뷰 거실·삼청동 찻집·동해 바다 카페·호숫가 오두막·오로라 산장 소개를 추가합니다. 기존 메뉴명을 유지하고 Android의 홈 화면 위젯은 화면 테마 안에서 엽니다. D011/D012/D025 보존. [앱 PR #1561](https://github.com/SimpleorNothing/BloomBreak/pull/1561). 새 설치본과 실기기 확인 전입니다.
+
 ## 2026-12-05 20:07 KST · 빌드 300 내부 테스트 배포 완료
 
 - 통합 앱 PR #1551과 Android QA 미러 보정 #1552를 필수 검증 후 머지했다. iOS·Android 300을 Codemagic test1에서 생성·서명했고, 실제 패키지의 빌드 번호·인증서·자산·통합 runtime을 대조했다.

@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BloomBreak 더보기 · 언어</title>
+<title>BloomBreak 더보기 · 장소 이야기 · 언어</title>
 <style>
 :root{font-family:system-ui,sans-serif;color-scheme:light dark}
 body{margin:0;padding:20px;background:#e6ece3;color:#283d2f}
@@ -19,39 +19,60 @@ h1{font-size:22px;margin:0 0 16px}
 button{border:0;border-radius:12px;min-height:44px;padding:6px 9px;background:transparent;color:var(--text);font:600 14px/1.3 system-ui;cursor:pointer}
 button[aria-pressed="true"]{background:var(--action);color:var(--on-action)}
 .picker button[aria-pressed="true"]::before{content:'';display:inline-block;width:8px;height:5px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-2px);margin-right:6px}
+dialog.sheet{box-sizing:border-box;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:0}
+dialog.sheet::backdrop{background:#0007}
+.placeStory{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--card)}
+.placeStory h2{margin:0 0 4px;font-size:16px}
+.placeStory p{margin:0;font-size:14px;line-height:1.6}
 button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 </style>
 <main>
   <details open>
-    <summary>수정 이력 · v1.6.1</summary>
+    <summary>수정 이력 · v1.8.0</summary>
+    <p>v1.8.0 · 2026-12-06. 다섯 카드 그룹을 알림·테마·언어 / 장소·꽃 이야기 / 멤버십 / 성장 기록·기록 저장·복원·앱 정보·도움말과 문의·계정 관리 / 심사 계정 로그인 순으로 배치한다. 그룹은 카드 여백으로 구분한다. 장소 이야기에서 다섯 기본 풍경의 설명을 읽는다. Android 위젯 진입은 화면 테마 안으로 이동한다. D011/D012/D025 보존. 새 설치본과 실기기 확인 전.</p>
+    <p>v1.7.0 · 2026-12-05. 한국어, English 다음에 日本語 선택을 추가한다. 선택을 저장하고 더보기로 돌아간다. D011/D012/D025 보존.</p>
     <p>v1.6.1 · 2026-11-26. 언어 행의 화면 테마 아이콘을 지구본(경선·적도)으로 변경한다. 24px·선 두께1.5·현재 글자색을 사용한다. 메뉴 순서·언어 선택 동작 유지. D011/D012/D025 보존. 새 APK·IPA·실기기 미확인.</p>
     <p>v1.6.0 · 2026-11-26. 5개 그룹으로 재정리: 1 성장 기록·꽃 이야기·기록 저장·복원 / 2 알림·홈 화면 위젯·화면 테마·언어 / 3 꽃멍 멤버십 단독 / 4 도움말과 문의·앱 정보 / 5 심사 계정 로그인. 기존 저장·인증·결제 동작과 D011/D012/D025를 유지한다. 개발 소스 반영, 새 APK·IPA·실기기 미확인.</p><p>v1.5.0 · 2026-11-22. 꽃멍 멤버십의 상품 표기를 더 많은 소품·더 많은 배경으로 확정한다. 멤버십 시안 v1.2.0은 상품을 행, 요금을 열로 표시한다. 실제 판매·설치본 미확인.</p><p>v1.4.0 · 2026-11-22. 표시명을 꽃멍 멤버십·더 많은 소품으로 확정하고 5천/1만원에도 더 많은 소품 전체를 포함한다. 멤버십 시안 v1.1.0과 비교표를 따른다. 신규 판매·설치본 미확인.</p><p>v1.3.0 · 2026-11-22. 응원하기를 꽃멍 멤버십으로 변경하고 더 많은 배경·더 많은 소품·AI 공간 다듬기 안내를 제공한다. 3천원 소품 모두 / 5천원 배경 1개·AI 5회 / 1만원 배경 모두·AI 10회. 구독 화면은 별도 시안 bloombreak-monthly-subscription.html을 따른다. 신규 판매·설치본 미확인.</p><p>v1.2.0 · 2026-11-22. 성장 기록·꽃 이야기를 첫 카드로, 알림·위젯·테마·언어를 둘째 카드로, 기록 저장·복원을 셋째 카드로 정리한다. 응원·도움말·앱 정보 다음에 심사 계정 로그인을 별도 마지막 카드로 배치한다. 카테고리 제목 없이 카드만 표시한다. D011/D012/D025 보존. 웹·Android 소스 반영, 새 APK·IPA·실기기 미확인.</p><p>v1.1.0 · 2026-11-22. 더보기의 직접 선택 버튼을 현재 언어가 표시된 메뉴 행으로 바꿨어요. 누르면 선택창이 열리고 한국어/English를 선택하면 저장 후 더보기로 돌아가요. 뒤로·Escape는 변경 없이 복귀, ×는 닫기예요. 새 APK·IPA 및 실기기 미확인.</p><p>v1.0.0 · 2026-11-22. 화면 테마 안의 언어 카드를 더보기의 설정 묶음으로 옮겼어요. 설정을 위에 배치하고 화면 테마 바로 아래에 언어 행을 표시해요. 한국어와 English는 눌렀을 때 즉시 적용되고 선택된 버튼에 배경색과 체크가 표시돼요.</p>
     <p>웹·Android 공통 개발 소스 적용. 새 APK·IPA 및 실기기 확인 전.</p>
   </details>
   <section class="sheet" data-theme="light" aria-labelledby="more">
     <h1 id="more">더보기</h1>
-    <section class="settings" aria-label="나의 꽃멍"><button class="row">성장 기록 <span>›</span></button><button class="row">꽃 이야기 <span>›</span></button><button class="row">기록 저장·복원 <span>›</span></button></section>
     <section class="settings" aria-label="설정">
       <div class="row"><strong id="notice">알림</strong></div>
-      <button class="row">홈 화면 위젯 <span>›</span></button>
       <div class="row"><strong id="appearance">화면 테마</strong><button id="theme" type="button" aria-pressed="false">밝은 화면</button></div>
       <button class="row" id="languageMenu" type="button" aria-haspopup="dialog" style="width:100%;text-align:left"><span style="display:flex;align-items:center;gap:16px"><svg width="24" height="24" aria-hidden="true" focusable="false" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><ellipse cx='12' cy='12' rx='3.5' ry='8.5'/><path d='M3.5 12h17'/></svg><strong id="language">언어</strong></span><span><span id="currentLanguage">한국어</span> ›</span></button>
     </section>
+    <section class="settings" aria-label="이야기"><button id="placesMenu" class="row" type="button" aria-haspopup="dialog">장소 이야기</button><button class="row">꽃 이야기</button></section>
     <section class="settings" aria-label="꽃멍 멤버십"><button class="row">꽃멍 멤버십 <span>›</span></button></section>
-    <section class="settings" aria-label="지원 및 안내"><button class="row">도움말과 문의 <span>›</span></button><button class="row">앱 정보 <span>›</span></button></section>
+    <section class="settings" aria-label="나의 꽃멍"><button class="row">성장 기록</button><button class="row">기록 저장·복원</button><button class="row">앱 정보</button><button class="row">도움말과 문의</button><button class="row">계정 관리</button></section>
     <section class="settings" aria-label="심사용"><button class="row">심사 계정 로그인 <span>›</span></button></section>
   </section>
+  <dialog id="placesDialog" class="sheet" aria-labelledby="placesHeading">
+    <div class="row"><button id="placesBack" type="button" aria-label="더보기로 돌아가기">&lt;</button><h1 id="placesHeading">장소 이야기</h1><button id="placesClose" type="button" aria-label="닫기">×</button></div>
+    <article class="placeStory"><h2>한강뷰 거실</h2><p>서울의 고층 거실에서 한강과 남산타워를 바라보는 풍경이에요. 해가 질 무렵엔 강 위로 노을이 번지고, 밤이 되면 다리와 아파트 창에 불이 하나둘 켜져요.</p></article>
+    <article class="placeStory"><h2>삼청동 찻집</h2><p>경복궁이 내려다보이는 삼청동의 찻집이에요. 창가에 앉아 찻잔 너머로 궁궐 지붕을 바라보다 보면, 도심 한가운데서도 잠시 쉬어 갈 수 있어요.</p></article>
+    <article class="placeStory"><h2>동해 바다 카페</h2><p>속초등대가 보이는 바닷가 카페예요. 바위에 부딪힌 파도가 하얗게 부서지고, 밤에는 등대 불빛이 바다 위를 스쳐 지나가요.</p></article>
+    <article class="placeStory"><h2>호숫가 오두막</h2><p>캘리포니아 사우스 레이크 타호를 배경으로 한 오두막이에요. 창밖의 잔물결을 따라 하늘과 산의 그림자가 흔들리고, 눈 오는 날에는 호숫가에 눈이 소복이 쌓여요.</p></article>
+    <article class="placeStory"><h2>오로라 산장</h2><p>핀란드 라플란드 이나리의 겨울에서 영감을 받은 산장이에요. 따뜻한 불빛이 비치는 실내에서 창밖 눈 덮인 풍경과 밤하늘을 천천히 흐르는 오로라를 볼 수 있어요.</p></article>
+  </dialog>
   <dialog id="languageDialog" class="sheet" aria-labelledby="languageHeading">
     <div class="row"><button id="back" type="button" aria-label="더보기로 돌아가기">&lt;</button><h1 id="languageHeading">언어</h1><button id="close" type="button" aria-label="닫기">×</button></div>
-    <div class="picker" style="grid-template-columns:1fr"><button type="button" lang="ko" data-language="ko" aria-pressed="true">한국어</button><button type="button" lang="en" data-language="en" aria-pressed="false">English</button></div>
+    <div class="picker" style="grid-template-columns:1fr"><button type="button" lang="ko" data-language="ko" aria-pressed="true">한국어</button><button type="button" lang="en" data-language="en" aria-pressed="false">English</button><button type="button" lang="ja" data-language="ja" aria-pressed="false">日本語</button></div>
   </dialog>
 </main>
 <script>
-const labels={ko:{more:'더보기',notice:'알림',appearance:'화면 테마',language:'언어',settings:'설정',light:'밝은 화면',dark:'어두운 화면'},en:{more:'More',notice:'Notifications',appearance:'Appearance',language:'Language',settings:'Settings',light:'Light',dark:'Dark'}};
+const labels={ko:{more:'더보기',notice:'알림',appearance:'화면 테마',language:'언어',settings:'설정',light:'밝은 화면',dark:'어두운 화면'},en:{more:'More',notice:'Notifications',appearance:'Appearance',language:'Language',settings:'Settings',light:'Light',dark:'Dark'},ja:{more:'その他',notice:'通知',appearance:'画面テーマ',language:'言語',settings:'設定',light:'ライト',dark:'ダーク'}};
+const languageLabels={ko:'한국어',en:'English',ja:'日本語'};
 const sheet=document.querySelector('.sheet');
 const appearance=document.querySelector('#theme');
 const dialog=document.getElementById('languageDialog'),opener=document.getElementById('languageMenu');
-let selected=localStorage.getItem('bbLanguagePrototype')==='en'?'en':'ko';
+const placesDialog=document.getElementById('placesDialog'),placesOpener=document.getElementById('placesMenu');
+placesOpener.onclick=()=>{placesDialog.dataset.theme=sheet.dataset.theme;placesDialog.showModal()};
+document.getElementById('placesBack').onclick=()=>placesDialog.close();
+document.getElementById('placesClose').onclick=()=>placesDialog.close();
+placesDialog.addEventListener('close',()=>placesOpener.focus());
+const savedLanguage=localStorage.getItem('bbLanguagePrototype');
+let selected=Object.hasOwn(labels,savedLanguage)?savedLanguage:'ko';
 opener.onclick=()=>{dialog.dataset.theme=sheet.dataset.theme;dialog.showModal()};
 document.getElementById('back').onclick=()=>dialog.close();
 document.getElementById('close').onclick=()=>{dialog.close();sheet.hidden=true};
@@ -60,12 +81,12 @@ function render(){
   const copy=labels[selected],mode=sheet.dataset.theme;
   document.documentElement.lang=selected;
   for(const id of ['more','notice','appearance','language'])document.getElementById(id).textContent=copy[id];
-  document.querySelectorAll('.settings')[1].setAttribute('aria-label',copy.settings);
+  document.querySelector('.settings').setAttribute('aria-label',copy.settings);
   appearance.textContent=copy[mode];
   document.getElementById('languageHeading').textContent=copy.language;
-  document.getElementById('currentLanguage').textContent=selected==='en'?'English':'한국어';
-  document.getElementById('back').setAttribute('aria-label',selected==='en'?'Back to More':'더보기로 돌아가기');
-  document.getElementById('close').setAttribute('aria-label',selected==='en'?'Close':'닫기');
+  document.getElementById('currentLanguage').textContent=languageLabels[selected];
+  document.getElementById('back').setAttribute('aria-label',({ko:'더보기로 돌아가기',en:'Back to More',ja:'その他に戻る'})[selected]);
+  document.getElementById('close').setAttribute('aria-label',({ko:'닫기',en:'Close',ja:'閉じる'})[selected]);
   appearance.setAttribute('aria-pressed',String(mode==='dark'));
   document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===selected)));
 }
