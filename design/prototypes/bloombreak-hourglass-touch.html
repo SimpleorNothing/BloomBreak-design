@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모래시계 터치 · v1.0.0</title>
+
+<style>
+body{margin:0;background:#f6f2ea;color:#40372d;font:16px/1.6 system-ui}main{max-width:420px;margin:auto;padding:20px}details{margin-bottom:20px}button{min-height:44px;padding:8px 16px}#room{position:relative;height:320px;background:#e8dfcd;border-radius:20px}#plant{position:absolute;left:80px;top:120px;width:160px;height:120px}.gazeOverlay{position:absolute;inset:0;z-index:10}#bbSupportOrnament img{visibility:hidden}.demoGlass{position:absolute;left:55%;top:35%;font-size:60px;pointer-events:none}.gazeClock{position:absolute;top:16px;left:16px}.demoTap{position:absolute;left:52%;top:33%;width:80px;height:100px;border:0;background:transparent}.demoClock{position:absolute;top:-20px;left:0;border-radius:99px;padding:3px 8px;background:#251b14;color:#fff6e7;font-variant-numeric:tabular-nums}
+</style>
+<main>
+<h1>모래시계 터치</h1>
+<details open><summary>v1.0.0 · 2026-12-06 수정이력</summary><p>변경 전: 설정 시간이 지나면 터치 영역과 숫자 표시가 사라짐.<br>변경 후: 감상 중 터치하면 남은 시간을 4.5초 표시. 완료 후에도 0:00을 표시하며 모래는 멈춤.</p><p>BB-SCREEN:gaze · D028/#878 보존. 웹·Android 공통 수정 후보이며 설치본 반영·실기기 확인 전. 아래는 동작 설명용 독립 시안이며 앱 배경 재현은 아님.</p></details>
+<p>모래시계를 터치하세요. Tab·Enter로도 확인할 수 있어요.</p>
+<div id="room" data-scene="river"><div id="plant"></div><span class="demoGlass" aria-hidden="true">⌛</span><div class="gazeOverlay"><span class="gazeClock">이번 쉼 16분 45초</span><button class="demoTap" aria-label="모래시계 남은 시간"><span class="demoClock" hidden></span></button></div></div>
+<p><button id="running">진행 중</button> <button id="finished">시간 완료</button></p>
+<p id="note">10분 모래시계 · 완료 후 터치도 가능</p>
+</main>
+<script>
+const clock=document.querySelector('.demoClock');let deadline=Date.now()-405000,revealUntil=0;
+document.querySelector('.demoTap').onclick=()=>{revealUntil=Date.now()+4500;update()};
+function update(){const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');clock.hidden=Date.now()>=revealUntil}
+document.getElementById('running').onclick=()=>{deadline=Date.now()+525000;revealUntil=0;update()};
+document.getElementById('finished').onclick=()=>{deadline=Date.now();revealUntil=0;update()};
+setInterval(update,250);
+</script>
+</html>

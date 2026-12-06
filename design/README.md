@@ -1,3 +1,13 @@
+## 2026-12-06 · 모래시계 완료 후 터치 시간 표시
+
+설정 시간이 지난 뒤 터치 영역과 숫자가 사라지던 조건을 수정했다. 혼자 꽃멍 중 모래시계를 터치하면 남은 시간을 4.5초 표시하며 완료 후에는 0:00을 표시한다. 10·20·30분 설정·모래 진행·완료 후 정지·기존 저장 배치를 유지한다. D028 / BB-SCREEN:gaze / #878 보존.
+
+관련 Node 15/15 통과. 변경 전 소스에서 신규 완료 후 표시 회귀가 실패함을 확인했다. 실제 Chromium 320px·384px에서 터치·반복 터치·Enter·자동 숨김·세 설정의 진행/완료·종료 제거를 확인했다. 기능 단독 시안/회귀이며 전체 앱 WebView·실기기 검수는 별도다. 웹과 Android support-gifts.js를 동기화했고 iOS는 공통 웹 소스를 사용한다. [시간 표시 시안 v1.0.0](prototypes/bloombreak-hourglass-touch.html). 현재 head 필수 CI·머지는 PR에서 확인하며 기존 설치본 반영·새 APK/AAB/IPA 발행은 아직 없다.
+
+## 2026-12-06 · Android 멤버십 결제 확인 문구
+
+[멤버십 시안 v1.20.0](prototypes/bloombreak-monthly-subscription.html)에서 Android 구매 확인창을 갱신했다. 제목은 꽃멍 멤버십과 월 요금이며, 안내는 결제·갱신·해지로 구성한다. D019/D020 보존. 새 설치본 검수 대기.
+
 ## 2026-12-06 · 느린 우편 회차별 목록 시안 v1.0.0
 
 [느린 우편 HTML 시안](prototypes/bloombreak-slow-mail-inbox.html)
