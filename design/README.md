@@ -1,6 +1,6 @@
-## 2026-12-06 · Android 계정 연결 앱 아이콘
+## 2026-12-06 · Android 계정 연결 버튼 로고 정렬
 
-‘계정 연결’과 ‘구독 계정 연결’ 제목 옆에 기존 BloomBreak 앱 아이콘을 표시한다. [문의 로그인 시안 v1.23.0](prototypes/bloombreak-inquiry-login.html). D021/D022 보존. 설치본 확인 전.
+Google·Apple 로고를 각 로그인 문구 바로 왼쪽에 두고 로고와 문구를 함께 가운데 정렬한다. [문의 로그인 시안 v1.24.0](prototypes/bloombreak-inquiry-login.html). D021/D022 보존. 설치본 확인 전.
 
 ## 2026-12-06 · 모래시계 완료 후 터치 시간 표시
 
