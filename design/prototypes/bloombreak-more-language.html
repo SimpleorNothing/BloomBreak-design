@@ -21,14 +21,23 @@ button[aria-pressed="true"]{background:var(--action);color:var(--on-action)}
 .picker button[aria-pressed="true"]::before{content:'';display:inline-block;width:8px;height:5px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-2px);margin-right:6px}
 dialog.sheet{box-sizing:border-box;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:0}
 dialog.sheet::backdrop{background:#0007}
-.placeStory{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--card)}
-.placeStory h2{margin:0 0 4px;font-size:16px}
-.placeStory p{margin:0;font-size:14px;line-height:1.6}
+.placeList{display:grid;gap:8px}
+.placeList[hidden],.placeStory[hidden]{display:none}
+.placeEntry{display:grid;grid-template-columns:39% minmax(0,1fr) 16px;gap:12px;align-items:center;padding:6px;text-align:left}
+.placeEntry[aria-current="true"]{background:var(--card)}
+.placeEntry img,.placeStory img{display:block;width:100%;object-fit:cover}
+.placeEntry img{aspect-ratio:16/9;border-radius:10px}
+.placeStory img{aspect-ratio:4/3;border-radius:16px}
+.placeStory h2{margin:16px 0 8px;font-size:22px}
+.placeStory p{margin:0;font-size:16px;line-height:1.65}
 button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 </style>
 <main>
   <details open>
-    <summary>수정 이력 · v1.8.0</summary>
+    <summary>수정 이력 · v1.11.0</summary>
+    <p>2026-12-06 · 영어·일본어의 장소 이야기 제목을 Lighthouse by the Sea / 灯台のある海로 바꾼다. 홈 LIVE 위치는 Sokcho · Korea / ソクチョ · 韓国으로 표기한다. 한국어 배경 이름은 동해 바다 카페다. D001/D005/D011/D012/D025/D028 보존. 새 설치본 검증 전.</p>
+<p>2026-12-06 · 상단 지명은 넓은 지역명으로 표시하고 장소 이야기 제목에 풍경의 분위기를 담는다. 한국어·영어·일본어, 날씨 좌표·시간대·원본·저장값 유지. iOS·Android 신규 설치본 확인 전. D001/D005/D011/D012/D025/D028 보존.</p>
+    <p>v1.9.0 · 2026-12-06. 장소 이야기의 설명 목록을 사진이 있는 다섯 장소 목록과 상세 화면으로 바꾼다. 상세에서 사진과 소개를 읽고 뒤로 버튼으로 선택한 행에 돌아온다. 삼청동 찻집은 승인된 A안 ‘북악산 창가’를 사용한다. 새 설치본 검증 전.</p>
     <p>v1.8.0 · 2026-12-06. 다섯 카드 그룹을 알림·테마·언어 / 장소·꽃 이야기 / 멤버십 / 성장 기록·기록 저장·복원·앱 정보·도움말과 문의·계정 관리 / 심사 계정 로그인 순으로 배치한다. 그룹은 카드 여백으로 구분한다. 장소 이야기에서 다섯 기본 풍경의 설명을 읽는다. Android 위젯 진입은 화면 테마 안으로 이동한다. D011/D012/D025 보존. 새 설치본과 실기기 확인 전.</p>
     <p>v1.7.0 · 2026-12-05. 한국어, English 다음에 日本語 선택을 추가한다. 선택을 저장하고 더보기로 돌아간다. D011/D012/D025 보존.</p>
     <p>v1.6.1 · 2026-11-26. 언어 행의 화면 테마 아이콘을 지구본(경선·적도)으로 변경한다. 24px·선 두께1.5·현재 글자색을 사용한다. 메뉴 순서·언어 선택 동작 유지. D011/D012/D025 보존. 새 APK·IPA·실기기 미확인.</p>
@@ -49,11 +58,8 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
   </section>
   <dialog id="placesDialog" class="sheet" aria-labelledby="placesHeading">
     <div class="row"><button id="placesBack" type="button" aria-label="더보기로 돌아가기">&lt;</button><h1 id="placesHeading">장소 이야기</h1><button id="placesClose" type="button" aria-label="닫기">×</button></div>
-    <article class="placeStory"><h2>한강뷰 거실</h2><p>서울의 고층 거실에서 한강과 남산타워를 바라보는 풍경이에요. 해가 질 무렵엔 강 위로 노을이 번지고, 밤이 되면 다리와 아파트 창에 불이 하나둘 켜져요.</p></article>
-    <article class="placeStory"><h2>삼청동 찻집</h2><p>경복궁이 내려다보이는 삼청동의 찻집이에요. 창가에 앉아 찻잔 너머로 궁궐 지붕을 바라보다 보면, 도심 한가운데서도 잠시 쉬어 갈 수 있어요.</p></article>
-    <article class="placeStory"><h2>동해 바다 카페</h2><p>속초등대가 보이는 바닷가 카페예요. 바위에 부딪힌 파도가 하얗게 부서지고, 밤에는 등대 불빛이 바다 위를 스쳐 지나가요.</p></article>
-    <article class="placeStory"><h2>호숫가 오두막</h2><p>캘리포니아 사우스 레이크 타호를 배경으로 한 오두막이에요. 창밖의 잔물결을 따라 하늘과 산의 그림자가 흔들리고, 눈 오는 날에는 호숫가에 눈이 소복이 쌓여요.</p></article>
-    <article class="placeStory"><h2>오로라 산장</h2><p>핀란드 라플란드 이나리의 겨울에서 영감을 받은 산장이에요. 따뜻한 불빛이 비치는 실내에서 창밖 눈 덮인 풍경과 밤하늘을 천천히 흐르는 오로라를 볼 수 있어요.</p></article>
+    <div class="placeList"></div>
+    <article class="placeStory" hidden><img alt=""><h2 tabindex="-1"></h2><p></p></article>
   </dialog>
   <dialog id="languageDialog" class="sheet" aria-labelledby="languageHeading">
     <div class="row"><button id="back" type="button" aria-label="더보기로 돌아가기">&lt;</button><h1 id="languageHeading">언어</h1><button id="close" type="button" aria-label="닫기">×</button></div>
@@ -68,9 +74,69 @@ const appearance=document.querySelector('#theme');
 const dialog=document.getElementById('languageDialog'),opener=document.getElementById('languageMenu');
 const placesDialog=document.getElementById('placesDialog'),placesOpener=document.getElementById('placesMenu');
 placesOpener.onclick=()=>{placesDialog.dataset.theme=sheet.dataset.theme;placesDialog.showModal()};
-document.getElementById('placesBack').onclick=()=>placesDialog.close();
+const placeList=placesDialog.querySelector('.placeList'),placeDetail=placesDialog.querySelector('.placeStory');
+const placeAssets='../../web/assets/place-stories/';
+const placeCopy=[
+ ['서울의 강변에서','han-river.webp','해가 지면 한강 건너 건물에 불이 하나둘 켜져요. 멀리 남산타워의 불빛이 주기적으로 깜빡여요.'],
+ ['삼청동 골목의 작은 카페','samcheong.webp','찻집 창가에 앉으면 북악산이 보여요. 오후 햇살이 드는 자리에서 잠시 쉬어 가요.'],
+ ['동해안, 등대가 보이는 창가','east-sea.webp','바람이 불면 파도가 바위에 부딪혀 하얀 포말을 남겨요. 해가 지면 등대 불빛이 바다 위에서 깜빡여요.'],
+ ['캘리포니아의 고요한 호숫가','lakeside.webp','잔잔한 호수에 하늘이 비쳐요. 바람이 스치면 잔물결을 따라 물 위의 구름도 흔들려요.'],
+ ['북유럽, 오로라 아래의 산장','aurora.webp','눈 덮인 산장 위로 오로라가 밤하늘을 천천히 지나가요. 산장 창에는 따뜻한 불빛이 비쳐요.']
+];
+let currentPlace;
+const lighthouseStoryTitles={en:'Lighthouse by the Sea',ja:'灯台のある海'};
+let renderLighthouseStory;
+for(const [name,file,copy] of placeCopy){
+  const entry=document.createElement('button');
+  entry.type='button';
+  entry.className='placeEntry';
+  const preview=new Image();
+  preview.alt='';
+  preview.src=placeAssets+file;
+  const arrow=document.createElement('span');
+  arrow.textContent='›';
+  arrow.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');
+  label.textContent=name;
+  entry.append(preview,label,arrow);
+  if(file==='east-sea.webp')renderLighthouseStory=()=>{
+    label.textContent=lighthouseStoryTitles[selected]??name;
+    if(currentPlace!==entry)return;
+    placeDetail.querySelector('h2').textContent=label.textContent;
+    placeDetail.querySelector('img').alt=label.textContent;
+  };
+  entry.onclick=()=>{
+    currentPlace?.removeAttribute('aria-current');
+    currentPlace=entry;
+    currentPlace.setAttribute('aria-current','true');
+    const image=placeDetail.querySelector('img'),heading=placeDetail.querySelector('h2');
+    image.src=preview.src;
+    image.alt=label.textContent;
+    heading.textContent=label.textContent;
+    placeDetail.querySelector('p').textContent=copy;
+    placeList.hidden=true;
+    placeDetail.hidden=false;
+    placesDialog.scrollTop=0;
+    heading.focus();
+  };
+  placeList.append(entry);
+}
+function placeBack(){
+  if(placeDetail.hidden){placesDialog.close();return}
+  placeDetail.hidden=true;
+  placeList.hidden=false;
+  currentPlace?.focus();
+}
+document.getElementById('placesBack').onclick=placeBack;
 document.getElementById('placesClose').onclick=()=>placesDialog.close();
-placesDialog.addEventListener('close',()=>placesOpener.focus());
+placesDialog.addEventListener('cancel',event=>{if(!placeDetail.hidden){event.preventDefault();placeBack()}});
+placesDialog.addEventListener('close',()=>{
+  placeDetail.hidden=true;
+  placeList.hidden=false;
+  currentPlace?.removeAttribute('aria-current');
+  currentPlace=null;
+  placesOpener.focus();
+});
 const savedLanguage=localStorage.getItem('bbLanguagePrototype');
 let selected=Object.hasOwn(labels,savedLanguage)?savedLanguage:'ko';
 opener.onclick=()=>{dialog.dataset.theme=sheet.dataset.theme;dialog.showModal()};
@@ -80,6 +146,7 @@ dialog.addEventListener('close',()=>opener.focus());
 function render(){
   const copy=labels[selected],mode=sheet.dataset.theme;
   document.documentElement.lang=selected;
+  renderLighthouseStory?.();
   for(const id of ['more','notice','appearance','language'])document.getElementById(id).textContent=copy[id];
   document.querySelector('.settings').setAttribute('aria-label',copy.settings);
   appearance.textContent=copy[mode];
